@@ -26,7 +26,7 @@ const upload = multer({
 app.disable("x-powered-by");
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "1mb" }));
-app.use(express.static(path.join(__dirname, "../public")));
+app.use(express.static(path.join(__dirname, "public")));
 
 // Demo histories and rate counters are intentionally in-memory for a zero-cost MVP.
 // They reset on restart and are not suitable for multi-instance production hosting.
