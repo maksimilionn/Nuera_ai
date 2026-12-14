@@ -44,7 +44,6 @@ document.querySelectorAll(".tool").forEach(b=>b.addEventListener("click",()=>{
 }));
 $("newChat").addEventListener("click",()=>{messages.innerHTML="";welcome.style.display="";mode="chat";document.querySelector('[data-mode="chat"]').click();});
 $("menu").addEventListener("click",()=>$ ("sidebar").classList.toggle("open"));
-$("imageBtn").addEventListener("click",()=>{mode="image";prompt.placeholder="Опишите изображение…";toast("Генерация изображений пока не подключена в бесплатной версии")});
 $("fileInput").addEventListener("change",async e=>{
   const file=e.target.files[0];if(!file)return;addMessage("Проанализируй файл: "+file.name,"user");setBusy(true);const loading=addMessage("Читаю и анализирую файл…");
   try{const form=new FormData();form.append("file",file);form.append("prompt","Проанализируй документ. Составь краткое содержание, выдели ключевые факты и важные выводы.");const data=await post("/api/files",form,true);loading.textContent=data.answer;}
