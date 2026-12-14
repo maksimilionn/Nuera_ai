@@ -37,6 +37,7 @@ prompt.addEventListener("input",()=>{prompt.style.height="auto";prompt.style.hei
 document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{prompt.value=b.dataset.prompt;send()}));
 document.querySelectorAll(".tool").forEach(b=>b.addEventListener("click",()=>{
   mode=b.dataset.mode;document.querySelectorAll(".tool").forEach(x=>x.classList.toggle("active",x===b));
+  const names={chat:"Умный чат",search:"Поиск в интернете",files:"Анализ файлов",voice:"Голосовой режим"};
   $("modeNote").textContent=names[mode]+" · NEURO AI";
   if(mode==="files")$("fileInput").click();else if(mode==="voice")startVoice();
   $("sidebar").classList.remove("open");
