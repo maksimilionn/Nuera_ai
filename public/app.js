@@ -26,7 +26,7 @@ async function send(){
   const loading=addMessage("NEURO AI думает…");
   try{
     let data;
-    else if(mode==="search"){
+    if(mode==="search"){
       data=await post("/api/search",{query:text});loading.textContent=data.answer;for(const r of data.results||[]){const a=document.createElement("a");a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=`↗ ${r.title}`;a.className="result-link";loading.append(document.createElement("br"),a)}}
     else{data=await post("/api/chat",{message:text});loading.textContent=data.answer;}
   }catch(e){loading.textContent="Не удалось выполнить запрос: "+e.message;}
