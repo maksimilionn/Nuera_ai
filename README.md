@@ -84,7 +84,6 @@ npm start
 - `POST /api/chat` — `{ "message": "..." }`.
 - `POST /api/search` — `{ "query": "..." }`.
 - `POST /api/files` — multipart `file`, optional `prompt`.
-- `POST /api/image` — пока возвращает понятное сообщение о недоступности бесплатной генерации.
 
 Для API-запросов Mini App передаёт Telegram `initData` в заголовке `x-telegram-init-data`. Сервер проверяет подпись с помощью bot token. В production клиентский `userId` не принимается как подтверждение личности.
 
