@@ -105,19 +105,7 @@ async function gemini(contents, systemInstruction) {
 
 app.get("/api/health", (_req, res) => res.json({ ok: true, app: "NEURO AI", aiConfigured: Boolean(process.env.GEMINI_API_KEY), model }));
 
-app.post("/api/chat", async (req, res) => {
-  try {
-    const userId = getUserId(req);
-    enforceLimit(userId, "chat", 8);
-    const message = String(req.body.message || "").trim();
-    if (!message || message.length > 8000) return res.status(400).json({ error: "Сообщение пустое или слишком длинное (максимум 8 000 символов)." });
-    const history = getHistory(userId);
-    const contents = [...history, { role: "user", parts: [{ text: message }] }];
-    const answer = await gemini(contents, "Ты NEURO AI — полезный русскоязычный ИИ-помощник. Отвечай ясно, дружелюбно и по делу. Для программирования давай проверяемый код и объясняй важные детали. Не выдумывай факты и честно говори о неопределённости.");
-    saveHistory(userId, [...contents, { role: "model", parts: [{ text: answer }] }]);
-    res.json({ answer });
-  } catch (e) { res.status(400).json({ error: e.message || "Ошибка ИИ-сервиса." }); }
-});
+
 
 app.post("/api/search", async (req, res) => {
   try {
